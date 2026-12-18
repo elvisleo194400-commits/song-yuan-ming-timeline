@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>從汴京到蘇州｜宋、元、明城市生活時間軸</title>
+<style>
+:root{--ink:#263238;--muted:#65727a;--paper:#f6f2e9;--panel:#fffdf8;--accent:#8b6947}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(135deg,#eee8dc,#f8f6f0 55%,#e9eee8);color:var(--ink);font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
+main{max-width:1050px;margin:auto;padding:30px 18px 50px}
+header{text-align:center;margin:10px auto 25px}
+.eyebrow{letter-spacing:.18em;color:#8a7359;font-size:.78rem;font-weight:700}
+h1{font-size:clamp(1.8rem,4vw,3rem);margin:8px 0;color:#2d3837}
+.sub{color:var(--muted);line-height:1.8;margin:0 auto;max-width:720px}
+.card{background:rgba(255,253,248,.92);border:1px solid #ded7c9;border-radius:20px;box-shadow:0 14px 38px #44351b12;overflow:hidden}
+.stage{padding:16px 16px 8px}
+.scene-wrap{position:relative;border-radius:15px;overflow:hidden;background:#e7e2d5}
+svg{display:block;width:100%;height:auto;min-height:220px}
+.scene-caption{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 5px 4px;color:var(--muted);font-size:.9rem}
+.controls{padding:18px 22px 22px;border-top:1px solid #e8e1d5}
+.range-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+#eraName{font-weight:800;font-size:1.15rem}
+#year{font-variant-numeric:tabular-nums;color:#8a7359;font-weight:700}
+input[type=range]{width:100%;accent-color:#8a6845;cursor:ew-resize}
+.ticks{display:flex;justify-content:space-between;color:#778078;font-size:.78rem;margin-top:5px}
+.info-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:15px;margin-top:18px}
+.info{background:#f7f3eb;border:1px solid #e8dfd1;border-radius:14px;padding:16px}
+.info h2{font-size:1rem;margin:0 0 8px;color:#5e4934}
+.info p{margin:0;line-height:1.75;color:#465158;font-size:.93rem}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.tag{font-size:.78rem;border-radius:99px;padding:5px 10px;background:#e9e2d5;color:#5b5144}
+.note{margin-top:14px;padding:12px 14px;border-left:4px solid #b27a48;background:#fff5e8;border-radius:8px;line-height:1.65;font-size:.9rem}
+.legend{display:flex;gap:14px;flex-wrap:wrap;color:#6b746f;font-size:.8rem;margin:12px 4px 0}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+footer{text-align:center;color:#778078;font-size:.8rem;line-height:1.7;margin-top:22px}
+@media(max-width:650px){main{padding:20px 12px 35px}.info-grid{grid-template-columns:1fr}.stage{padding:10px}.controls{padding:15px}.scene-caption{font-size:.82rem}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="eyebrow">CITYSCAPE THROUGH TIME · 宋・元・明</div>
+<h1>從汴京到蘇州</h1>
+<p class="sub">拖動時間軸，觀察城市景觀、人物衣冠與繪畫色彩如何由宋代走向明代。元代以「缺席／過渡」層呈現，作為兩端之間的歷史補充。</p>
+</header>
+<section class="card">
+<div class="stage">
+<div class="scene-wrap">
+<svg id="scene" viewBox="0 0 900 410" role="img" aria-label="宋元明城市景觀轉換插畫">
+<defs>
+ <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop id="skyA" offset="0" stop-color="#d9d6ca"/><stop id="skyB" offset="1" stop-color="#eee8d9"/></linearGradient>
+ <linearGradient id="water" x1="0" y1="0" x2="1" y2="1"><stop id="waterA" offset="0" stop-color="#aeb9b6"/><stop id="waterB" offset="1" stop-color="#788e8c"/></linearGradient>
+</defs>
+<rect width="900" height="410" fill="url(#sky)"/>
+<circle cx="740" cy="76" r="31" fill="#f4e8c5" opacity=".8"/>
+<!-- distant skyline -->
+<g id="distant" fill="#8c8c80" opacity=".7">
+ <path d="M0 215V150h60v-25h65v90zM130 215v-70h70v-35h55v105zM650 215v-80h80v-28h50v108zM790 215v-65h55v-28h55v93z"/>
+</g>
+<!-- buildings -->
+<g id="buildings" stroke="#655f54" stroke-width="3" stroke-linejoin="round">
+ <g id="leftHouse"><rect x="55" y="158" width="190" height="116" fill="#c7c0b0"/><path d="M35 162L145 95 265 162Z" fill="#77796f"/><path d="M70 180h35v45H70zm100 0h40v45h-40z" fill="#6d716d"/><path d="M55 235h190" fill="none"/></g>
+ <g id="rightHouse"><rect x="645" y="150" width="205" height="124" fill="#d5c9ae"/><path d="M620 154L745 83 875 154Z" fill="#77796f"/><path d="M675 180h38v45h-38zm105 0h38v45h-38z" fill="#6d716d"/><path d="M645 235h205" fill="none"/></g>
+ <g id="tower"><rect x="375" y="105" width="145" height="168" fill="#b9b2a2"/><path d="M350 112l98-63 98 63z" fill="#77796f"/><path d="M365 143h165M375 188h145" fill="none"/><rect x="430" y="208" width="34" height="65" fill="#77736a"/></g>
+</g>
+<!-- bridge -->
+<path id="bridge" d="M245 250 Q450 70 655 250 L655 267 Q450 120 245 267Z" fill="#9b9587" stroke="#5e625e" stroke-width="5"/>
+<path d="M245 250Q450 70 655 250" fill="none" stroke="#5e625e" stroke-width="7"/>
+<g id="bridgePosts" stroke="#625d53" stroke-width="5"><path d="M285 220v-18m45-20v-18m55-22v-18m65-17v-18m65 18v18m55 22v18m45 20v18"/></g>
+<!-- river -->
+<path d="M0 280 Q180 250 330 292 T630 286 T900 278V410H0Z" fill="url(#water)"/>
+<g id="ripples" stroke="#dce0d6" opacity=".55" stroke-width="3" fill="none"><path d="M30 326q70-15 140 0t140 0m80 32q70-15 140 0t140 0m100-38q50-12 100 0"/></g>
+<!-- boat -->
+<g id="boat" transform="translate(570 305)"><path d="M0 25h125l-18 25H22Z" fill="#6f5843" stroke="#433d34" stroke-width="3"/><path d="M42 22V-25h3v47m0-44l52 44H45" fill="#e9dfc9" stroke="#655f54" stroke-width="2"/><path d="M40-28h8" stroke="#514d44" stroke-width="4"/></g>
+<!-- people -->
+<g id="people">
+ <g transform="translate(320 225)"><circle cy="0" r="10" fill="#d8b18c"/><path d="M-10-6q10-16 20 0" fill="#494943"/><path d="M-12 12h24l8 47h-40z" fill="#77766c"/></g>
+ <g transform="translate(380 220)"><circle cy="0" r="10" fill="#d8b18c"/><path d="M-10-7h20v5h-20z" fill="#484943"/><path d="M-13 12h26l7 48h-40z" fill="#9b8065"/></g>
+ <g transform="translate(500 222)"><circle cy="0" r="10" fill="#d8b18c"/><path d="M-12-8h24v5h-24z" fill="#484943"/><path d="M-13 12h26l8 48h-42z" fill="#77766c"/></g>
+ <g transform="translate(700 232)"><circle cy="0" r="10" fill="#d8b18c"/><path d="M-12-8h24v5h-24z" fill="#484943"/><path d="M-13 12h26l8 48h-42z" fill="#8e775e"/></g>
+</g>
+<!-- market awnings -->
+<g id="awnings"><path d="M80 190h125l-10 25H90z" fill="#9c8e78"/><path d="M675 190h135l-10 25H685z" fill="#9c8e78"/></g>
+<text x="28" y="385" fill="#f6f2e9" font-size="16" letter-spacing="3">汴河／城市街市意象</text>
+</svg>
+</div>
+<div class="scene-caption"><span>示意插畫：以建築、橋梁、河道與人物造型表現時代轉換</span><span id="sceneStatus">宋代水墨淡設色</span></div>
+<div class="legend"><span><i class="dot" style="background:#8a8c82"></i>建築形制</span><span><i class="dot" style="background:#aab9b3"></i>河道與城市環境</span><span><i class="dot" style="background:#b98a59"></i>人物衣冠與活動</span></div>
+</div>
+<div class="controls">
+ <div class="range-head"><span id="eraName">宋代｜張擇端本</span><span id="year">約 12 世紀</span></div>
+ <input id="timeline" type="range" min="0" max="100" value="0" step="1" aria-label="宋元明時間軸">
+ <div class="ticks"><span>宋代・汴京</span><span>元代・過渡</span><span>明代・蘇州</span></div>
+ <div class="info-grid">
+  <div class="info"><h2 id="placeTitle">汴京：汴河與虹橋</h2><p id="description">宋代城市生活氣息濃厚，汴河運輸、虹橋交通與沿街市井共同構成繁忙的商業景觀。畫面以灰瓦木構、水墨淡設色呈現。</p><div class="tags" id="tags"><span class="tag">汴河</span><span class="tag">虹橋</span><span class="tag">市井</span></div></div>
+  <div class="info"><h2>版本觀察</h2><p id="comparison">宋本重視市井生活的細節與熱鬧氣氛，人物、船隻、橋梁與店鋪形成連續的城市敘事。</p></div>
+ </div>
+ <div class="note" id="annotation">觀察提示：虹橋與密集街市呈現交通與商業活動，也可引導討論木構建築、用火與城市消防管理的隱憂。</div>
+</div>
+</section>
+<footer>課堂展示用互動模型｜元代段落屬於文獻補充與過渡性重建，並非一幅與宋、明兩端完全對應的同類畫作。<br>拖動滑桿即可連續觀察色調、建築與人物服飾的漸變。</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id), slider=$('timeline');
+const stops=[
+ {p:0,name:'宋代｜張擇端本',year:'約 12 世紀',place:'汴京：汴河與虹橋',desc:'宋代城市生活氣息濃厚，汴河運輸、虹橋交通與沿街市井共同構成繁忙的商業景觀。畫面以灰瓦木構、水墨淡設色呈現。',tags:['汴京','汴河','虹橋','市井'],comp:'宋本重視市井生活的細節與熱鬧氣氛，人物、船隻、橋梁與店鋪形成連續的城市敘事。',note:'觀察提示：虹橋與密集街市呈現交通與商業活動，也可引導討論木構建築、用火與城市消防管理的隱憂。',status:'宋代水墨淡設色'},
+ {p:50,name:'元代｜缺席／過渡層',year:'13–14 世紀',place:'大都／杭州：文獻補縫',desc:'元代在此作為過渡層，不強行假設存在一幅完全對應的版本。可參考元代城市圖像、散曲、壁畫，以及大都與杭州的城市文獻，補充市民娛樂、商業與城市空間。',tags:['大都','杭州','散曲','壁畫'],comp:'元代材料提供宋、明之間的文化線索；不同媒材的描繪目的不一，應注意圖像與文獻不能直接視為同一種證據。',note:'資料提醒：元代段落是「缺席／過渡」層，畫面採中間色調作為視覺轉場，內容以文獻與其他圖像補充。',status:'過渡色調・文獻補充'},
+ {p:100,name:'明代｜仇英款本',year:'約 16 世紀',place:'蘇州：節慶與遊樂',desc:'明代仇英款本呈現蘇州城市生活的繁華面貌，青綠設色更為明麗，畫面加入婚娶、戲台與遊樂等場景，帶有蘇州商品畫的趣味。',tags:['蘇州','青綠設色','婚娶','戲台','遊樂'],comp:'相較宋本偏重市井生活的連續敘事，明本色彩更鮮明、場景更具觀賞性與節慶氣氛，反映繪畫功能與觀看趣味的變化。',note:'場景對照：明本增加婚娶、戲台與遊樂等喜慶場面；可與宋本繁忙市井形成對讀。',status:'明代青綠明麗'}
+];
+function mix(a,b,t){return a.map((v,i)=>Math.round(v+(b[i]-v)*t))}
+function hex(rgb){return '#'+rgb.map(v=>v.toString(16).padStart(2,'0')).join('')}
+const colors={roof:[[119,121,111],[104,119,105],[49,65,61]],wall:[[199,192,176],[204,198,174],[235,229,211]],sky:[[217,214,202],[206,210,190],[183,205,181]],water:[[174,185,182],[135,166,157],[107,153,147]],robe:[[119,118,108],[132,117,91],[56,105,78]],bridge:[[155,149,135],[158,145,113],[178,151,101]]};
+function interp(key,x){let a,b,t;if(x<=50){a=colors[key][0];b=colors[key][1];t=x/50}else{a=colors[key][1];b=colors[key][2];t=(x-50)/50}return hex(mix(a,b,t))}
+function update(){
+ const x=+slider.value;let s=x<25?stops[0]:x<75?stops[1]:stops[2];
+ $('eraName').textContent=s.name;$('year').textContent=s.year;$('placeTitle').textContent=s.place;$('description').textContent=s.desc;$('comparison').textContent=s.comp;$('annotation').textContent=s.note;$('sceneStatus').textContent=s.status;
+ $('tags').innerHTML=s.tags.map(t=>`<span class="tag">${t}</span>`).join('');
+ const roof=interp('roof',x),wall=interp('wall',x),sky=interp('sky',x),water=interp('water',x),robe=interp('robe',x),bridge=interp('bridge',x);
+ $('skyA').setAttribute('stop-color',sky);$('skyB').setAttribute('stop-color',interp('wall',x));
+ $('waterA').setAttribute('stop-color',water);$('waterB').setAttribute('stop-color',interp('water',Math.min(100,x+15)));
+ document.querySelectorAll('#buildings path:first-child, #buildings path:nth-child(1)').forEach(e=>e.setAttribute('fill',roof));
+ document.querySelectorAll('#leftHouse rect:first-child,#rightHouse rect:first-child,#tower rect:first-child').forEach(e=>e.setAttribute('fill',wall));
+ document.querySelectorAll('#leftHouse path:first-child,#rightHouse path:first-child,#tower path:first-child').forEach(e=>e.setAttribute('fill',roof));
+ $('bridge').setAttribute('fill',bridge);
+ document.querySelectorAll('#people path:last-child').forEach(e=>e.setAttribute('fill',robe));
+ document.querySelectorAll('#awnings path').forEach((e,i)=>e.setAttribute('fill',i?'#'+mix([156,142,120],[69,111,83],x/100).map(v=>v.toString(16).padStart(2,'0')).join(''):'#'+mix([156,142,120],[153,91,63],x/100).map(v=>v.toString(16).padStart(2,'0')).join('')));
+ $('distant').style.opacity=String(.65+x/300);
+}
+slider.addEventListener('input',update);update();
+</script>
+</body>
+</html>
